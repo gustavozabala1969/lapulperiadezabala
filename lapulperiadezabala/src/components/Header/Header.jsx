@@ -39,7 +39,7 @@ function Header() {
                     Inicio
                 </Link>
 
-                <Link to="/reservas" className={styles.link}>
+                <Link to="/eventos" className={styles.link}>
                     Eventos
                 </Link>
 

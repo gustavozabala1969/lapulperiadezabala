@@ -1,0 +1,377 @@
+.card {
+    width: 280px;
+    flex: 0 0 280px;
+    background-color: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.16);
+}
+
+.fecha {
+    padding: 7px 7px 18px 7px;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.dia {
+    padding-top: 7px;
+    padding-bottom: 7px;
+    font-size: 0.95rem;
+}
+
+.logoContainer {
+    margin-top: 7px;
+    width: 100%;
+    height: 125px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 9px;
+    background-color: #f8f8f8;
+}
+
+.logo {
+    max-width: 100%;
+    max-height: 180px;
+    object-fit: contain;
+}
+
+.contenido {
+    margin-top: 25px;
+    margin-bottom: 7px;
+}
+
+.sinBebida {
+    margin: 0;
+    padding: 0px;
+    text-align: right;
+    font-size: 0.75rem;
+    color: #777;
+    white-space: nowrap;
+}
+
+.descripcion {
+    margin: 0;
+    text-align: center;
+    font-size: 1.00rem;
+    font-weight: bold;
+    line-height: 1.3;
+    color: #555;
+}
+
+.lineaSeleccion {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+
+    padding: 4px 7px;
+    margin: 5px 8px;
+
+    background-color: #f8f5f0;
+    border-radius: 8px;
+}
+
+.tipoPersona {
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: #49301f;
+
+    white-space: nowrap;
+}
+
+.precio {
+    margin: 0;
+    text-align: center;
+    font-size: 0.85rem;
+    line-height: 1.3;
+    color: #555;
+}
+
+
+/* SELECTOR DE CANTIDAD */
+
+.selectorCantidad {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+}
+
+.botonCantidad {
+    width: 30px;
+    height: 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 2px solid #765238;
+    border-radius: 50%;
+
+    background-color: #765238;
+    color: #ffffff;
+
+    font-size: 1.0rem;
+    font-weight: bold;
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.botonCantidad:hover:not(:disabled) {
+    background-color: #49301f;
+    transform: scale(1.08);
+}
+
+.botonCantidad:active:not(:disabled) {
+    transform: scale(0.95);
+}
+
+.botonCantidad:disabled {
+    background-color: #d6cec4;
+    border-color: #d6cec4;
+    color: #999;
+    cursor: not-allowed;
+}
+
+.contador {
+    min-width: 25px;
+    text-align: center;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #49301f;
+}
+
+.disponibilidad {
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0;
+    padding-bottom: 8px;
+    font-size: 0.75rem;
+    color: #777;
+}
+
+.montoTotal {
+    margin: 0;
+    text-align: center;
+    font-size: 1.00rem;
+    font-weight: bold;
+    line-height: 1.3;
+    color: #555;
+}
+
+.destacado {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 8px;
+
+    background-color: #f5e6c8;
+    color: #8a6428;
+
+    border: 1px solid #bd965b;
+    border-radius: 12px;
+
+    font-size: 0.65rem;
+    font-weight: bold;
+    letter-spacing: 0.4px;
+    white-space: nowrap;
+}
+
+.destacado i {
+    font-size: 0.75rem;
+    color: #bd965b;
+}
+
+
+/* CONTENEDOR GENERAL */
+
+.seccion {
+    width: 100%;
+    padding: 40px 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.detalleEvento {
+    width: 100%;
+    max-width: 850px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 30px;
+    margin: 10px auto;
+}
+
+/* TARJETA */
+
+.card {
+    flex: 0 0 280px;
+    width: 280px;
+}
+
+/* PANEL INFORMATIVO */
+
+.informacion {
+    flex: 1;
+    max-width: 480px;
+    padding: 25px;
+    background-color: #fffaf1;
+    border: 1px solid #d8c5a5;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(73, 48, 31, 0.10);
+}
+
+.informacion h2 {
+    margin: 0;
+    color: #49301f;
+    font-family: Georgia, serif;
+    font-size: 1.4rem;
+    font-weight: bold;
+}
+
+.separador {
+    width: 65px;
+    height: 3px;
+    margin: 15px 0 22px;
+    background-color: #bd965b;
+}
+
+/* LISTA DE INCLUYE */
+
+.listaIncluye {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.listaIncluye li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 17px;
+    color: #403328;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.listaIncluye li > i {
+    color: #765238;
+    font-size: 1.1rem;
+    margin-top: 3px;
+}
+
+.listaIncluye li span {
+    display: flex;
+    flex-direction: column;
+}
+
+.listaIncluye li small {
+    margin-top: 4px;
+    color: #777;
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+/* NO INCLUYE */
+
+.noIncluye {
+    margin-top: 25px;
+    padding: 15px;
+    background-color: #f8eee5;
+    border-left: 4px solid #a65c45;
+    border-radius: 5px;
+}
+
+.noIncluye h3 {
+    margin: 0 0 8px;
+    color: #8c4535;
+    font-size: 1rem;
+    font-weight: bold;
+}
+
+.noIncluye h3 i {
+    margin-right: 8px;
+}
+
+.noIncluye p {
+    margin: 0 0 0 25px;
+    color: #403328;
+    font-size: 0.9rem;
+}
+
+/* AVISO DE PAGO */
+
+.avisoPago {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 22px;
+    padding: 15px;
+    background-color: #f5e6c8;
+    border: 1px solid #bd965b;
+    border-radius: 7px;
+}
+
+.avisoPago > i {
+    color: #8a6428;
+    font-size: 1.3rem;
+    margin-top: 2px;
+}
+
+.avisoPago p {
+    margin: 0;
+    color: #49301f;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.mensaje {
+    text-align: center;
+    color: #49301f;
+    padding: 30px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+    .seccion {
+        padding: 25px 15px;
+    }
+
+    .detalleEvento {
+        flex-direction: column;
+        align-items: center;
+        gap: 25px;
+    }
+
+    .card {
+        width: 100%;
+        max-width: 320px;
+        flex: none;
+    }
+
+    .informacion {
+        width: 100%;
+        max-width: 480px;
+    }
+}

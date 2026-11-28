@@ -4,6 +4,7 @@ import { Layout } from './components/Layout/Layout';
 import Home from './components/pages/Home/Home';
 import Historia from './components/pages/Historia/Historia';
 import ListaPropuestas from './components/PropuestaLista/ListaPropuestas';
+import PropuestaDetallada from './components/PropuestaGastronomica/PropuestaDetallada';
 import ListaAuspiciantes from './components/AuspiciantesLista/ListaAuspiciantes';
 import Cart from "./components/Cart/Cart";
 import Pago from "./components/Pago/Pago";
@@ -22,7 +23,8 @@ function App() {
           <Route element={<Layout />}>
               <Route path="/" element={<Home />} />
               <Route path="/home" element={<Home />} />
-              <Route path="/reservas" element={<ListaPropuestas />} />
+              <Route path="/eventos" element={<ListaPropuestas />} />
+              <Route path="/eventos/:id" element={<PropuestaDetallada />} />
               <Route path="/historia" element={<Historia />} />
               <Route path="/auspiciantes" element={<ListaAuspiciantes />} />
               <Route path="/carrito" element={<Cart />} />

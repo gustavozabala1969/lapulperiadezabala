@@ -1,4 +1,4 @@
-import { getDocs, collection, getDoc, updateDoc, doc, query, where, orderBy, Timestamp, setDoc, limit } from 'firebase/firestore';
+import { getDocs, collection, getDoc, updateDoc, doc, query, where, orderBy, Timestamp, setDoc, limit, deleteDoc } from 'firebase/firestore';
 import { db } from '../firestore/config';
 
 const propuestasDB = collection(db, "eventos");
@@ -34,6 +34,30 @@ export const readEventosNuevos = () => {
             }) 
 
     })
+}
+
+export const readEventoXId = async (idParam) => {
+    
+   const eventoRef = doc(db, "eventos", idParam.toString());
+
+    const resp = await getDoc(eventoRef);
+
+    if (!resp.exists()) {
+        return null;
+    }
+
+    const datos = resp.data();
+
+    return { 
+        ...datos, 
+        id: resp.id,
+        fecha: new Date(datos.fecha.seconds * 1000).toLocaleDateString('es-AR', {
+            day: '2-digit',
+            month: '2-digit',
+            year: 'numeric'
+        })       
+    };
+
 }
 
 export const readEventos = () => {
@@ -141,4 +165,14 @@ export const actualizarEvento = async (evento) => {
     return { ...datosEvento, id: idLimpio};
 }
 
+export const deleteEvento = async (evento) => {
+    
+    const { id, ...datosEvento } = evento;
+    const idLimpio = id.trim();
+    
+    const eventoRef = doc(db, "eventos", idLimpio);
 
+    await deleteDoc(eventoRef, datosEvento);
+
+    return { ...datosEvento, id: idLimpio};
+}

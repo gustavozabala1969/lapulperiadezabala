@@ -25,7 +25,7 @@ function Historia() {
             necesitaban para la vida cotidiana. Nunca faltaban el pan, las verduras, los
             vinos en damajuanas, cigarrillos, tabaco y papel para armar,
             kerosene, garrafas, repuestos para faroles, hojas de afeitar, una mesa para
-            un gancia, un vino, una picada. Allí se conseguía un poco de
+            un aperitivo, un vino, una picada y el mazo de naipes. Allí se conseguía un poco de
             todo, porque en el campo la pulpería era una necesidad y,
             sobre todo, un punto de encuentro.
         </p>
@@ -75,7 +75,7 @@ function Historia() {
 
         <p className={styles.pulperia_cierre}>
             <strong>El Boliche de Zabala no era solamente un comercio.
-            Era el corazón de una comunidad.</strong>
+            Era el corazón de una comunidad rural.</strong>
         </p>
 
         <p>

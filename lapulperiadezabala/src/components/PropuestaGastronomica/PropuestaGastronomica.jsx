@@ -6,12 +6,9 @@ import { buscarLogo, obtenerDiaSemana, obtenerNumeroDia, obtenerMes, formatearFe
 
 import styles from './PropuestaGastronomica.module.css';
 
-function PropuestaGastronomica( {id, fecha, capacidadTotal, capacidadOcupada, tipo, descripcion,
-    precioMayores, precioMenores, destacado}) {
+function PropuestaGastronomica( eventoGastronomico) {
 
-    // const thisOpcionGastronomica = { ...opcionGastronomica}; 
-    const thisOpcionGastronomica = { id, fecha, capacidadTotal, capacidadOcupada, tipo, descripcion,
-    precioMayores, precioMenores, destacado };
+    const thisOpcionGastronomica = { ...eventoGastronomico};
 
     const [contadorMayores, setCantidadMayores] = useState(0);
     const [contadorMenores, setCantidadMenores] = useState(0);
@@ -219,7 +216,7 @@ function PropuestaGastronomica( {id, fecha, capacidadTotal, capacidadOcupada, ti
                     <strong>{lugaresDisponible}</strong> lugares disponibles
                 </span>
                 <span className={styles.sinBebida}>
-                    &nbsp;(<Link to={`/prouestaGastronica/${thisOpcionGastronomica.id}`}>+ Info</Link>)
+                    &nbsp;(<Link to={`/eventos/${thisOpcionGastronomica.id}`}>+ Info</Link>)
                 </span>
             </p>
 
