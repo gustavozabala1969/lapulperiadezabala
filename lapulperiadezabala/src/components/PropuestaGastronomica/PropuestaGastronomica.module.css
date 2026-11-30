@@ -179,7 +179,7 @@
     color: #555;
 }
 
-.destacado {
+/* .destacado {
     display: inline-flex;
     align-items: center;
     gap: 5px;
@@ -195,9 +195,46 @@
     font-weight: bold;
     letter-spacing: 0.4px;
     white-space: nowrap;
+} */
+
+.destacado {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .destacado i {
     font-size: 0.75rem;
     color: #bd965b;
+}
+
+.musica > i.bi-music-note-beamed {
+    color: #bd965b;
+    font-size: 1.3rem;
+    margin-top: 2px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+    .seccion {
+        padding: 25px 15px;
+    }
+
+    .detalleEvento {
+        flex-direction: column;
+        align-items: center;
+        gap: 25px;
+    }
+
+    .card {
+        width: 100%;
+        max-width: 320px;
+        flex: none;
+    }
+
+    .informacion {
+        width: 100%;
+        max-width: 480px;
+    }
 }

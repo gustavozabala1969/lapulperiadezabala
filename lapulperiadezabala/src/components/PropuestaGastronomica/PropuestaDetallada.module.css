@@ -179,7 +179,7 @@
     color: #555;
 }
 
-.destacado {
+/* .destacado {
     display: inline-flex;
     align-items: center;
     gap: 5px;
@@ -188,13 +188,19 @@
     background-color: #f5e6c8;
     color: #8a6428;
 
-    border: 1px solid #bd965b;
-    border-radius: 12px;
+    border: 1px solid #bd965b; 
+    border-radius: 12px;  
 
     font-size: 0.65rem;
     font-weight: bold;
     letter-spacing: 0.4px;
     white-space: nowrap;
+} */
+
+.destacado {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .destacado i {
@@ -291,6 +297,19 @@
     font-size: 0.85rem;
     line-height: 1.5;
 }
+
+.listaIncluye li > i.bi-music-note-beamed {
+    color: #bd965b;
+    font-size: 1.3rem;
+    margin-top: 2px;
+}
+
+.musica > i.bi-music-note-beamed {
+    color: #bd965b;
+    font-size: 1.3rem;
+    margin-top: 2px;
+}
+
 
 /* NO INCLUYE */
 

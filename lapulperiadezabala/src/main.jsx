@@ -6,13 +6,16 @@ import './index.css'
 import App from './App.jsx'
 import { BrowserRouter } from 'react-router-dom';
 import { CartProvider } from './context/cartContext.jsx';
+import { AuthContext, AuthProvider } from './context/authContext.jsx';
 
 createRoot(document.getElementById('root')).render(
 
-       <BrowserRouter> 
-            <CartProvider>
-                 <App />
-            </CartProvider>
-        </BrowserRouter> 
+     <BrowserRouter>
+          <AuthProvider>
+               <CartProvider>
+                    <App />
+               </CartProvider>
+          </AuthProvider>
+     </BrowserRouter> 
 
 );

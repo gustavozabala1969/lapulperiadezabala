@@ -12,6 +12,10 @@ import AdminPropuestas from './components/Gestion/AdminPropuestas';
 import AdminAuspiciantes from './components/Gestion/AdminAuspiciantes';
 import AdminUsuarios from './components/Gestion/AdminUsuarios';
 
+import Login from './components/Login/Login';
+import Registro from './components/Registro/Registro';
+import ProtectedRoute from './components/ProtectedRoute/ProtectedRoute';
+
 import './App.css'
 
 function App() {
@@ -27,12 +31,23 @@ function App() {
               <Route path="/eventos/:id" element={<PropuestaDetallada />} />
               <Route path="/historia" element={<Historia />} />
               <Route path="/auspiciantes" element={<ListaAuspiciantes />} />
+              <Route path="/login" element={<Login />} />
               <Route path="/carrito" element={<Cart />} />
               <Route path="/pago" element={<Pago />} />
               {/* <Route path="/admin" element={<PropuestaFormContenedor />} /> */}
-              <Route path="/adminEventos" element={<AdminPropuestas />} />
-              <Route path="/adminUsuarios" element={<AdminUsuarios />} />
-              <Route path="/adminAuspiciantes" element={<AdminAuspiciantes />} />
+              <Route path="/adminEventos" element={
+                  <ProtectedRoute rolesPermitidos={['admin']}>
+                      <AdminPropuestas />
+                  </ProtectedRoute> } />
+              <Route path="/adminUsuarios" element={
+                  <ProtectedRoute rolesPermitidos={['admin']}>
+                      <AdminUsuarios />
+                  </ProtectedRoute> } />
+              <Route path="/adminAuspiciantes" element={
+                  <ProtectedRoute rolesPermitidos={['admin', 'auspiciante']}>
+                      <AdminAuspiciantes />
+                  </ProtectedRoute> } />
+              <Route path="/registro" element={<Registro />} />
           </Route>
         </Routes>
 

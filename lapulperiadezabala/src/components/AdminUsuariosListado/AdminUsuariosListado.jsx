@@ -46,7 +46,7 @@ function AdminUsuariosListado({
 
 
                                 <td className={styles.texto}>
-                                    {usuario.usuario || usuario.usuario || "-"}
+                                    {usuario.nombre || usuario.nombre || "-"}
                                 </td>
 
                                 <td className={styles.texto}>
@@ -54,7 +54,7 @@ function AdminUsuariosListado({
                                 </td>
 
                                 <td className={styles.texto}>
-                                    {usuario.rol || usuario.rol || "-"}
+                                    {usuario.roles || usuario.roles || "-"}
                                 </td>
                                 
 

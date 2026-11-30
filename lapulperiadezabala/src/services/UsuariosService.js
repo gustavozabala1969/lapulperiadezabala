@@ -17,3 +17,23 @@ export const readUsuarios = () => {
 
     })
 }
+
+export const readUsuarioXEmail = async (emailParam) => {
+    
+   const usuarioRef = doc(db, "usuarios", emailParam.toString());
+
+    const resp = await getDoc(usuarioRef);
+
+    if (!resp.exists()) {
+        return null;
+    }
+
+    const datos = resp.data();
+
+    return { 
+        ...datos, 
+        id: resp.id
+      
+    };
+
+}

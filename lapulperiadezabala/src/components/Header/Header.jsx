@@ -1,19 +1,35 @@
-
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useCart } from '../../context/cartContext';
+import { useAuth } from '../../context/authContext';
 import styles from './Header.module.css';
 
 function Header() {
 
     const logoLaPulperia = "/imagenes/LaPulperia.png";
-    const { getCartQuantity } = useCart();
+
+    const { user, tieneRol, logout } = useAuth();
+
+    const { getCartQuantity, clearCart } = useCart();
     const totalItems = getCartQuantity();
 
     const [menuGestionAbierto, setMenuGestionAbierto] = useState(false);
 
     const cerrarMenuGestion = () => {
         setMenuGestionAbierto(false);
+    };
+
+    const handleLogout = async () => {
+        try {
+            // Primero vaciamos el carrito
+            clearCart();
+
+            // Después cerramos la sesión
+            await logout();
+
+        } catch (error) {
+            console.error('Error al cerrar sesión:', error);
+        }
     };
 
     return (
@@ -47,36 +63,51 @@ function Header() {
                     Historia
                 </Link>
 
-                <details
-                    className={styles.menu_gestion}
-                    open={menuGestionAbierto}
-                    onToggle={(e) => setMenuGestionAbierto(e.currentTarget.open)}
-                >
-                    <summary className={styles.link}>
-                        Gestión
-                        <span className={styles.flecha}>▾</span>
-                    </summary>
-
-                    <div className={styles.submenu}>
-
-                        <Link to="/adminEventos" onClick={cerrarMenuGestion}>
-                            Eventos
-                        </Link>
-
-                        <Link to="/adminAuspiciantes" onClick={cerrarMenuGestion}>
-                            Auspiciantes
-                        </Link>
-
-                        <Link to="/adminUsuarios" onClick={cerrarMenuGestion}>
-                            Usuarios
-                        </Link>
-
-                    </div>
-                </details>
-
                 <Link to="/auspiciantes" className={styles.link}>
                     Auspiciantes
                 </Link>
+
+                {user ? (
+                    <>
+                        {/* Mostrar Gestion SOLO si el usuario es admin */}
+                        {tieneRol('admin') && (
+                            <details
+                                className={styles.menu_gestion}
+                                open={menuGestionAbierto}
+                                onToggle={(e) => setMenuGestionAbierto(e.currentTarget.open)}
+                            >
+                                <summary className={styles.link}>
+                                    Gestión
+                                    <span className={styles.flecha}>▾</span>
+                                </summary>
+
+                                <div className={styles.submenu}>
+
+                                    <Link to="/adminEventos" onClick={cerrarMenuGestion}>
+                                        Eventos
+                                    </Link>
+
+                                    <Link to="/adminAuspiciantes" onClick={cerrarMenuGestion}>
+                                        Auspiciantes
+                                    </Link>
+
+                                    <Link to="/adminUsuarios" onClick={cerrarMenuGestion}>
+                                        Usuarios
+                                    </Link>
+
+                                </div>
+                            </details>
+                        )}
+
+                        <Link to="/" className={styles.link} onClick={handleLogout}>
+                            <i className="bi bi-box-arrow-right"></i>
+                            Cerrar Sesión
+                        </Link>
+                    </>
+                ) : (
+                    <Link to="/login" className={styles.link}>Login</Link>
+                )}
+
 
                 <Link
                     to="/carrito"

@@ -138,6 +138,12 @@ function PropuestaDetallada() {
                                 &nbsp;de&nbsp;{obtenerMes(thisOpcionGastronomica.fecha)}
                             </span>
 
+                            {thisOpcionGastronomica.musica && (
+                                <span className={styles.musica}>
+                                    <i className="bi bi-music-note-beamed"></i>
+                                </span>
+                            )}
+
                             {thisOpcionGastronomica.destacado && (
                                 <span className={styles.destacado}>
                                     <i className="bi bi-star-fill"></i>
@@ -272,14 +278,14 @@ function PropuestaDetallada() {
                             <li>
                                 <i className="bi bi-check-circle-fill"></i>
                                 <span>
-                                    <strong>Mesa libre de platos fríos</strong>
-                                    <small>
-                                        Lengua a la vinagreta, berenjenas al escabeche,
-                                        variedad de fiambres y ensaladas.
-                                    </small>
+                                    {/* <strong>Mesa libre de platos fríos</strong>
+                                    <small> */}
+                                        {thisOpcionGastronomica.observaciones}
+                                    {/* </small>*/}
                                 </span>
                             </li>
 
+                            {/*  
                             <li>
                                 <i className="bi bi-check-circle-fill"></i>
                                 <span>Empanadas</span>
@@ -289,11 +295,21 @@ function PropuestaDetallada() {
                                 <i className="bi bi-check-circle-fill"></i>
                                 <span>Menú del día</span>
                             </li>
+                            */}
 
                             <li>
                                 <i className="bi bi-check-circle-fill"></i>
                                 <span>Cubiertos</span>
                             </li>
+
+                            {thisOpcionGastronomica.musica && (
+                                <li>
+                                    <i className="bi bi-music-note-beamed"></i>
+                                    <span>
+                                        {thisOpcionGastronomica.musica}
+                                    </span>
+                                </li>
+                            )}
                         </ul>
 
                         <div className={styles.noIncluye}>

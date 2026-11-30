@@ -20,7 +20,7 @@ const Cart = () => {
                 <p>
                     Todavía no agregaste ningún evento gastronómico.
                 </p>
-                <Link to="/reservas" className={styles.botonVolver}>
+                <Link to="/eventos" className={styles.botonVolver}>
                     Ver eventos gastronómicos
                 </Link>
             </section>

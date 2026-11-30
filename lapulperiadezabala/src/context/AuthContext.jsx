@@ -1,81 +1,168 @@
-// En /context/AuthContext.jsx
-import React, { createContext, useState, useContext, useEffect } from 'react';
+
+import React, {
+    createContext,
+    useState,
+    useContext,
+    useEffect
+} from 'react';
+
 import {
     getAuth,
     onAuthStateChanged,
     signOut,
     createUserWithEmailAndPassword,
     signInWithEmailAndPassword
-} from "firebase/auth";
+} from 'firebase/auth';
 
-// 1. Crear el contexto
+import {
+    getFirestore,
+    doc,
+    setDoc,
+    onSnapshot
+} from 'firebase/firestore';
+
+// Crear el contexto
 export const AuthContext = createContext();
 
 // Hook personalizado
 export const useAuth = () => {
     const context = useContext(AuthContext);
+
     if (!context) {
-        throw new Error("useAuth debe ser usado dentro de un AuthProvider");
+        throw new Error('useAuth debe ser usado dentro de un AuthProvider');
     }
+
     return context;
 };
 
-// 2. Crear el proveedor del contexto
+// Proveedor del contexto
 export const AuthProvider = ({ children }) => {
+
     const [user, setUser] = useState(null);
     const [loading, setLoading] = useState(true);
-    const auth = getAuth(); // Obtenemos la instancia de auth una sola vez
-    const db = getFirestore(); // Inicializamos Firestore
-    // Función para registrar un nuevo usuario
-    const signup = (email, password) => {
-        return createUserWithEmailAndPassword(auth, email, password);
+
+    const auth = getAuth();
+    const db = getFirestore();
+
+    // Registrar un usuario y crear su documento en Firestore
+    const signup = async (email, password, nombre) => {
+
+        const userCredential = await createUserWithEmailAndPassword(
+            auth,
+            email,
+            password
+        );
+
+        const nuevoUsuario = userCredential.user;
+
+        const datosUsuario = {
+            email: nuevoUsuario.email,
+            nombre: nombre.trim(),
+            roles: ['user']
+        };
+
+        // El ID del documento será el UID de Firebase Authentication
+        await setDoc(
+            doc(db, 'usuarios', nuevoUsuario.uid),
+            datosUsuario
+        );
+
+        return userCredential;
     };
 
-    // Función para iniciar sesión
+    // Iniciar sesión
     const login = (email, password) => {
         return signInWithEmailAndPassword(auth, email, password);
     };
 
-    // Función para cerrar sesión
+    // Cerrar sesión
     const logout = () => {
-        signOut(auth);
+        return signOut(auth);
     };
 
-    useEffect(() => {
-        // onAuthStateChanged es el observador de Firebase
-        const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
-            if (currentUser) {
-                // Si hay un usuario, buscamos su rol en Firestore.
-                const userDocRef = doc(db, "usuarios", currentUser.uid);
-                const userDocSnap = await getDoc(userDocRef);
-                if (userDocSnap.exists() && userDocSnap.data().rol ===
-                    'admin') {
-                    // Si el documento existe y tiene rol de admin, lo asignamos.
-                    setUser({ ...currentUser, rol: 'admin' });
-                } else {
-                    // Para cualquier otro caso, es un usuario regular.
-                    setUser({ ...currentUser, rol: 'user' });
-                }
-            } else {
-                setUser(null);
-            }
-            setLoading(false);
-        });
-        // Limpiamos el observador al desmontar
-        return () => unsubscribe();
-    }, [auth, db]); // Agregamos 'auth' como dependencia
+    // Verificar si el usuario tiene un rol determinado.
+    // El rol admin tiene acceso a todas las opciones.
+    const tieneRol = (rol) => {
+        return user?.roles?.includes('admin') ||
+            user?.roles?.includes(rol) ||
+            false;
+    };
 
-    // Crear el objeto 'value' con TODAS las funciones definidas
+    // Escuchar cambios en Authentication y Firestore
+    useEffect(() => {
+
+        let unsubscribeUsuario = () => {};
+
+        const unsubscribeAuth = onAuthStateChanged(auth, (currentUser) => {
+
+            // Cancelar la suscripción anterior a Firestore
+            unsubscribeUsuario();
+
+            if (!currentUser) {
+                setUser(null);
+                setLoading(false);
+                return;
+            }
+
+            const userDocRef = doc(db, 'usuarios', currentUser.uid);
+
+            // Escuchar el documento del usuario
+            unsubscribeUsuario = onSnapshot(
+                userDocRef,
+                (userDocSnap) => {
+
+                    const datosUsuario = userDocSnap.exists()
+                        ? userDocSnap.data()
+                        : {};
+
+                    const roles = Array.isArray(datosUsuario.roles)
+                        ? datosUsuario.roles
+                        : ['user'];
+
+                    setUser({
+                        ...currentUser,
+                        nombre: datosUsuario.nombre || '',
+                        roles
+                    });
+
+                    setLoading(false);
+                },
+                (error) => {
+
+                    console.error(
+                        'Error obteniendo los datos del usuario:',
+                        error
+                    );
+
+                    setUser({
+                        ...currentUser,
+                        nombre: '',
+                        roles: ['user']
+                    });
+
+                    setLoading(false);
+                }
+            );
+        });
+
+        // Limpiar las suscripciones al desmontar
+        return () => {
+            unsubscribeAuth();
+            unsubscribeUsuario();
+        };
+
+    }, [auth, db]);
+
+    // Datos y funciones disponibles desde el contexto
     const value = {
         user,
-        loading, // Es buena práctica pasar el estado de carga también
+        loading,
         signup,
-        login, // Ahora 'login' sí existe y se puede pasar
+        login,
         logout,
+        tieneRol
     };
-    
-    // Retornar el Provider, asegurándonos de no renderizar hasta que cargue
-    // Esto evita que los componentes hijos puedan acceder a 'user' cuando es null
+
     return (
         <AuthContext.Provider value={value}>
             {!loading && children}

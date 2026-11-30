@@ -96,6 +96,13 @@ function PropuestaGastronomica( eventoGastronomico) {
                     &nbsp;{obtenerNumeroDia(thisOpcionGastronomica.fecha)}&nbsp;de&nbsp;{obtenerMes(thisOpcionGastronomica.fecha)}
 
                 </span>
+
+                {thisOpcionGastronomica.musica && (
+                    <span className={styles.musica}>
+                        <i className="bi bi-music-note-beamed"></i>
+                    </span>
+                )}
+                
                 {thisOpcionGastronomica.destacado && (
                     <span className={styles.destacado}>
                         <i className="bi bi-star-fill"></i>
