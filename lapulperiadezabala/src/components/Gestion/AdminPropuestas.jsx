@@ -76,15 +76,15 @@ function AdminPropuestas() {
     const [imagenFile, setImagenFile] = useState(null);
 
     const manejarCambio = (evento) => {
-        const { name } = evento.target;
-        let { value } = evento.target;
+
+        const { name, value, type, checked } = evento.target;
 
         if (name === "capacidadTotal" || name === "precioMayores" || name === "precioMenores" || name === "capacidadOcupada") {
-            value = value === "" ? "" : Number(value);
+            // value = Number(value);
         }
         setDatosFormPropuesta((datosFormPropuesta) => ({
             ...datosFormPropuesta,
-            [name]: value
+            [name]: type === 'checkbox' ? checked : value
         }));
     }
 
@@ -223,7 +223,7 @@ function AdminPropuestas() {
                 }
                 setPropuestas((prev) => [...prev, eventoActualizadoLista]);
                 setDatosFormPropuesta(estadoInicialPropuesta);
-                alert("Se ha creado el evento correctamente. Id:" + eventoCreado.id);
+                // alert("Se ha creado el evento correctamente. Id:" + eventoCreado.id);
             }
         } catch (error) {
             console.error(error);

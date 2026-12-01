@@ -1,7 +1,10 @@
 import React from 'react';
 import { useAuth } from '../../context/authContext';
 import { Navigate } from 'react-router-dom';
-const ProtectedRoute = ({ children, rolesPermitidos }) => {
+const ProtectedRoute = ({ 
+    children, 
+    rolesPermitidos = []
+}) => {
 
     const { user, loading, tieneRol } = useAuth();
 

@@ -207,3 +207,33 @@
     background-color: #765238;
     color: #e7c58b;
 }
+
+.usuario {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #f4ead8;
+    white-space: nowrap;
+}
+
+.saludo {
+    font-size: 0.9rem;
+}
+
+.saludo strong {
+    color: #bd965b;
+}
+
+.cerrarSesion {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #f4ead8;
+    font-size: 1.3rem;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.cerrarSesion:hover {
+    color: #bd965b;
+}

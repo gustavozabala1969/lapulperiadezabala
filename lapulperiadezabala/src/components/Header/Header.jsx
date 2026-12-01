@@ -67,6 +67,20 @@ function Header() {
                     Auspiciantes
                 </Link>
 
+                <Link
+                    to="/carrito"
+                    className={`${styles.link} ${styles.carrito}`}
+                >
+                    <span className={styles.iconoCarrito}>🛒</span>
+                    <span>Carrito</span>
+
+                    {totalItems > 0 && (
+                        <span className={styles.cantidadCarrito}>
+                            {totalItems}
+                        </span>
+                    )}
+                </Link>
+
                 {user ? (
                     <>
                         {/* Mostrar Gestion SOLO si el usuario es admin */}
@@ -99,29 +113,25 @@ function Header() {
                             </details>
                         )}
 
-                        <Link to="/" className={styles.link} onClick={handleLogout}>
-                            <i className="bi bi-box-arrow-right"></i>
-                            Cerrar Sesión
-                        </Link>
+                        <div className={styles.usuario}>
+                            <span className={styles.saludo}>
+                                Hola, <strong>{user.nombre || user.email}</strong>
+                            </span>
+
+                            <Link
+                                to="/"
+                                className={styles.cerrarSesion}
+                                onClick={handleLogout}
+                                title="Cerrar sesión"
+                            >
+                                <i className="bi bi-box-arrow-right"></i>
+                            </Link>
+                        </div>
                     </>
                 ) : (
                     <Link to="/login" className={styles.link}>Login</Link>
                 )}
 
-
-                <Link
-                    to="/carrito"
-                    className={`${styles.link} ${styles.carrito}`}
-                >
-                    <span className={styles.iconoCarrito}>🛒</span>
-                    <span>Carrito</span>
-
-                    {totalItems > 0 && (
-                        <span className={styles.cantidadCarrito}>
-                            {totalItems}
-                        </span>
-                    )}
-                </Link>
 
             </nav>
 

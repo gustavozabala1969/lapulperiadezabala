@@ -113,6 +113,7 @@ function PropuestaGastronomicaForm ( {
                 {modoEdicion ? "Editar eventos" : "Agregar nuevo evento"}
             </h4>
 
+            {/*
             <div className={styles.campo}>
                 <label htmlFor="id">ID:</label>
                 <input name="id" type="text" id="id"
@@ -121,6 +122,7 @@ function PropuestaGastronomicaForm ( {
                     placeholder="Autoincremental Automatico"
                 /> 
             </div>
+            */}
 
 
             <div className={styles.campo}>

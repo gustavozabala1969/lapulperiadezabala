@@ -118,6 +118,7 @@
     font-weight: bold;
     color: var(--marron);
     min-width: 150px;
+    text-align: left;
 }
 
 .capacidad {

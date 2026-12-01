@@ -1,5 +1,10 @@
+
 .formulario {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
     max-width: 850px;
+    box-sizing: border-box;
     margin: 30px auto;
     padding: 30px;
     background-color: #fffaf1;
@@ -10,43 +15,40 @@
     font-family: Georgia, "Times New Roman", serif;
 }
 
-.titulo {
-    min-width: 145px;
-    padding: 11px 18px;
-    border: none;
-    border-radius: 6px;
-    font-size: 0.95rem;
-    font-weight: bold;
-    cursor: pointer;
-    transition: background-color 0.2s ease;
+.formulario h4 {
+    width: 100%;
+    margin-bottom: 25px;
+    color: #49301f;
+    text-align: center;
 }
 
-
-.grilla {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 22px 25px;
-}
+/* Campos del formulario */
 
 .campo {
     display: flex;
     align-items: center;
-    gap: 15px;
-    margin-bottom: 15px;
+    flex-wrap: wrap;
+    gap: 10px 15px;
+    width: 100%;
+    min-width: 0;
+    margin-bottom: 18px;
+    box-sizing: border-box;
 }
 
 .campo label {
     width: 180px;
     flex-shrink: 0;
-
     color: #49301f;
     font-weight: bold;
     font-size: 0.95rem;
 }
 
 .campo input,
-.campo select {
+.campo select,
+.campo textarea {
     flex: 1;
+    width: 100%;
+    min-width: 0;
     min-height: 43px;
     padding: 9px 12px;
     border: 1px solid #cbb99d;
@@ -59,11 +61,35 @@
 }
 
 .campo input:focus,
-.campo select:focus {
+.campo select:focus,
+.campo textarea:focus {
     outline: none;
     border-color: #bd965b;
     box-shadow: 0 0 0 3px rgba(189, 150, 91, 0.2);
 }
+
+/* Checkbox */
+
+.campo input[type="checkbox"] {
+    flex: 0 0 auto;
+    width: 20px;
+    min-height: 20px;
+    height: 20px;
+    accent-color: #765238;
+    cursor: pointer;
+}
+
+/* Imagen */
+
+.nombreImagen {
+    width: 100%;
+    margin-left: 195px;
+    color: #806f5c;
+    font-size: 0.85rem;
+    overflow-wrap: anywhere;
+}
+
+/* Mensajes */
 
 .ayuda {
     color: #806f5c;
@@ -79,15 +105,21 @@
 }
 
 .error {
+    flex-basis: 100%;
+    margin-left: 195px;
     color: #b42318;
     font-size: 0.8rem;
 }
 
+/* Acciones */
+
 .acciones {
     display: flex;
     justify-content: flex-end;
+    flex-wrap: wrap;
     gap: 12px;
-    margin-top: 30px;
+    width: 100%;
+    margin-top: 20px;
     padding-top: 20px;
     border-top: 1px solid #e2d2b8;
 }
@@ -122,6 +154,8 @@
     background-color: #d9cbb6;
 }
 
+/* Campos deshabilitados */
+
 .formulario input:disabled,
 .formulario select:disabled,
 .formulario textarea:disabled {
@@ -136,23 +170,92 @@
     color: #999;
 }
 
-@media (max-width: 600px) {
+/* Tablets */
+
+@media (max-width: 768px) {
     .formulario {
-        margin: 15px;
-        padding: 20px;
+        max-width: 95%;
+        padding: 25px;
     }
 
-    .grilla {
-        grid-template-columns: 1fr;
-        gap: 17px;
+    .campo label {
+        width: 150px;
+    }
+
+    .error {
+        margin-left: 165px;
+    }
+
+    .nombreImagen {
+        margin-left: 165px;
+    }
+}
+
+/* Celulares */
+
+@media (max-width: 600px) {
+    .formulario {
+        width: calc(100% - 20px);
+        max-width: none;
+        margin: 15px auto;
+        padding: 18px;
+    }
+
+    .formulario h4 {
+        font-size: 1.15rem;
+    }
+
+    .campo {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+        margin-bottom: 16px;
+    }
+
+    .campo label {
+        width: 100%;
+        font-size: 0.9rem;
+    }
+
+    .campo input,
+    .campo select,
+    .campo textarea {
+        width: 100%;
+        min-height: 42px;
+        font-size: 0.95rem;
+    }
+
+    .campo input[type="checkbox"] {
+        align-self: flex-start;
+        width: 20px;
+        height: 20px;
+    }
+
+    .error,
+    .nombreImagen {
+        margin-left: 0;
     }
 
     .acciones {
         flex-direction: column-reverse;
+        gap: 10px;
     }
 
     .botonGuardar,
     .botonCancelar {
         width: 100%;
+        min-width: 0;
+    }
+}
+
+/* Celulares pequeños */
+
+@media (max-width: 380px) {
+    .formulario {
+        padding: 14px;
+    }
+
+    .formulario h4 {
+        font-size: 1rem;
     }
 }

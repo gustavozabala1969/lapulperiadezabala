@@ -46,7 +46,7 @@ function AdminPropuestaListado({
                     <thead>
                         <tr>
                             <th>Fecha</th>
-                            <th>Propuesta</th>
+                            <th>Evento</th>
                             <th>Precio adultos</th>
                             <th>Precio menores</th>
                             <th>Capacidad</th>
@@ -67,7 +67,7 @@ function AdminPropuestaListado({
                                 </td>
 
                                 <td className={styles.tipo}>
-                                    {propuesta.tipo || propuesta.descripcion || "-"}
+                                    {propuesta.descripcion || propuesta.tipo || "-"}
                                 </td>
 
                                 <td>
